@@ -19,37 +19,48 @@
       </vab-query-form-right-panel>
     </vab-query-form>
 
-    <el-table v-loading="listLoading" :data="list" :element-loading-text="elementLoadingText" @selection-change="setSelectRows">
-      <el-table-column show-overflow-tooltip type="selection" />
-      <el-table-column label="id" prop="id" show-overflow-tooltip />
-      <el-table-column label="用户名" prop="username" show-overflow-tooltip />
-      <el-table-column label="邮箱" prop="email" show-overflow-tooltip />
+    <el-row :gutter="20">
+      <!-- 左侧用户列表 -->
+      <el-col :xs="24" :md="16">
+        <el-table v-loading="listLoading" :data="list" :element-loading-text="elementLoadingText" @selection-change="setSelectRows">
+          <el-table-column show-overflow-tooltip type="selection" />
+          <el-table-column label="id" prop="id" show-overflow-tooltip />
+          <el-table-column label="用户名" prop="username" show-overflow-tooltip />
+          <el-table-column label="邮箱" prop="email" show-overflow-tooltip />
 
-      <el-table-column label="权限" show-overflow-tooltip>
-        <template #default="{ row }">
-          <el-tag v-for="(item, index) in row.permissions" :key="index">
-            {{ item }}
-          </el-tag>
-        </template>
-      </el-table-column>
+          <el-table-column label="权限" show-overflow-tooltip>
+            <template #default="{ row }">
+              <el-tag v-for="(item, index) in row.permissions" :key="index">
+                {{ item }}
+              </el-tag>
+            </template>
+          </el-table-column>
 
-      <el-table-column label="修改时间" prop="datatime" show-overflow-tooltip />
-      <el-table-column label="操作" show-overflow-tooltip width="200">
-        <template #default="{ row }">
-          <el-button type="text" @click="handleEdit(row)">编辑</el-button>
-          <el-button type="text" @click="handleDelete(row)">删除</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    <el-pagination
-      background
-      :current-page="queryForm.pageNo"
-      :layout="layout"
-      :page-size="queryForm.pageSize"
-      :total="total"
-      @current-change="handleCurrentChange"
-      @size-change="handleSizeChange"
-    />
+          <el-table-column label="修改时间" prop="datatime" show-overflow-tooltip />
+          <el-table-column label="操作" show-overflow-tooltip width="200">
+            <template #default="{ row }">
+              <el-button type="text" @click="handleEdit(row)">编辑</el-button>
+              <el-button type="text" @click="handleDelete(row)">删除</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+        <el-pagination
+          background
+          :current-page="queryForm.pageNo"
+          :layout="layout"
+          :page-size="queryForm.pageSize"
+          :total="total"
+          @current-change="handleCurrentChange"
+          @size-change="handleSizeChange"
+        />
+      </el-col>
+      
+      <!-- 右侧数据看板 -->
+      <el-col :xs="24" :md="8">
+        <user-charts />
+      </el-col>
+    </el-row>
+    
     <edit ref="edit" @fetch-data="fetchData" />
   </div>
 </template>
@@ -57,12 +68,14 @@
 <script>
   import { doDelete, getList } from '@/api/userManagement'
   import Edit from './components/UserManagementEdit'
+  import UserCharts from './components/UserCharts'
   import VabPageHeader from '@/components/VabPageHeader'
 
   export default {
     name: 'UserManagement',
     components: {
       Edit,
+      UserCharts,
       VabPageHeader,
     },
     data() {
